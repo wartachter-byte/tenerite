@@ -1,0 +1,12 @@
+import { Item-comp, item-struct } from "item";
+import { BottomBar } from "bottom";
+
+comp App inherits VerticalLayout {
+	rw prop list <[item-struct]>;
+	for object in list {
+		Item-comp {
+			content: object.content;
+		}
+	}
+	BottomBar { --list: root.list; }
+}

@@ -1,0 +1,21 @@
+import { item-struct } from 'item';
+import { Button, TextInput } from 'std'
+
+func new_todo(& content: <string>) {
+	if (not *content) {
+		root.--list.append("New ToDo");
+	}
+	root.--list.append(*content);
+}
+
+comp BottomBar inherits HorizontalLayout {
+	prop rw --list <[item-struct]>;
+
+	Button {
+		text: "New ToDo";
+		clicked() => new_todo(& t.content);
+	}
+	t := TextInput {
+		example: "Throw away garbage";
+	}
+}
