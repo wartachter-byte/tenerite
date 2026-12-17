@@ -12,7 +12,7 @@ jobs:
     - uses: actions/checkout@v4
     - run: rustup component add clippy
     - run: cargo fmt --check
-    - run: cargo clippy --all-target -- -D warnings
+    - run: cargo clippy --all-targets -- -D warnings
 
   build-and-test:
     runs-on: ${{ matrix.os }}
@@ -22,7 +22,6 @@ jobs:
         os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-latest]
     steps:
     - uses: actions/checkout@v4
-    - run: cargo build --locked
     - run: cargo test --locked
 
   build-and-test-linux-rv64:
@@ -34,7 +33,7 @@ jobs:
     - uses: actions/checkout@v4
     - uses: dtolnay/rust-toolchain@stable
       with:
-        targets: riscv64gc-unkown-linux-gnu
+        targets: riscv64gc-unknown-linux-gnu
     - uses: mlugg/setup-zig@v1
       with:
         version: 0.13.0
