@@ -1,5 +1,9 @@
 name: CI
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   push:
     branches: [ main ]
@@ -42,5 +46,5 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y qemu-user libc6-riscv64-cross
-    - run: cargo zigbuild --locked --target risc64gc-unkown-linux-gnu
+    - run: cargo zigbuild --locked --target riscv64gc-unkown-linux-gnu
     - run: cargo zigbuild test --locked --target riscv64gc-unkown-linux-gnu
