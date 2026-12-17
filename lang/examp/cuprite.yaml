@@ -1,13 +1,13 @@
-srcdir: "./main/"
-bindir: "./"
-author: "Cuprite"
+src: "./main"
+bin: "./"
 
 pages:
     - src: "index.cpr"
       bin: "main.cupb"
-      id: index
+      name: 'index'
       title: "Cuprite ToDo"
-      desc: "Cuprite ToDo provides a basic distraction-free ToDo environment"
-      win:
+      author: "Cuprite"
+      desc: "Cuprite ToDo provides a basic distraction-free ToDo tool"
+      window:
           title: "Cuprite ToDo"
           favicon: ""
