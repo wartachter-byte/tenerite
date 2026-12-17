@@ -7,7 +7,19 @@ concurrency:
 on:
   push:
     branches: [ main ]
+    paths:
+      - '**.rs'
+      - '**/Cargo.toml'
+      - 'Cargo.lock'
+      # to debug quickly
+      - '.github/workflows/ci.yml'
   pull_request:
+    paths:
+      - '**.rs'
+      - '**/Cargo.toml'
+      - 'Cargo.lock'
+      # to debug quickly
+      - '.github/workflows/ci.yml'
 
 jobs:
   lint:
@@ -46,4 +58,4 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y qemu-user libc6-riscv64-cross
-    - run: cargo zigbuild test --locked --target riscv64gc-unknown-linux-gnu
+    - run: cargo-zigbuild test --locked --target riscv64gc-unknown-linux-gnu
