@@ -43,6 +43,7 @@ jobs:
   build-and-test-linux-rv64:
     runs-on: ubuntu-latest
     env:
+      CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER: riscv64-linux-gnu-gcc
       CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_RUNNER: qemu-riscv64
       QEMU_LD_PREFIX: /usr/riscv64-linux-gnu
     steps:
@@ -50,12 +51,8 @@ jobs:
     - uses: dtolnay/rust-toolchain@stable
       with:
         targets: riscv64gc-unknown-linux-gnu
-    - uses: mlugg/setup-zig@v1
-      with:
-        version: 0.13.0
-    - uses: taiki-e/install-action@cargo-zigbuild
-    - name: Instal QEMU user emulation
+    - name: Install RV64 linker and QEMU user emulation
       run: |
         sudo apt-get update
-        sudo apt-get install -y qemu-user libc6-riscv64-cross
-    - run: cargo-zigbuild test --locked --target riscv64gc-unknown-linux-gnu
+        sudo apt-get install -y gcc-riscv64-linux-gnu qemu-user
+    - run: cargo test --locked --target riscv64gc-unknown-linux-gnu
