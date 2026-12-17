@@ -46,5 +46,4 @@ jobs:
       run: |
         sudo apt-get update
         sudo apt-get install -y qemu-user libc6-riscv64-cross
-    - run: cargo zigbuild --locked --target riscv64gc-unkown-linux-gnu
-    - run: cargo zigbuild test --locked --target riscv64gc-unkown-linux-gnu
+    - run: cargo zigbuild test --locked --target riscv64gc-unknown-linux-gnu
