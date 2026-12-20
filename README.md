@@ -7,7 +7,7 @@ This enables it to be much faster and smaller, but also
 
 # License
 
-(c) 2026 wartachter-byte. This documentation is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org)
+(c) 2026 wartachter-byte. This documentation is licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/license/by/4.0)
 
 This documentation is licensed under CC BY 4.0.
 Feel free to fork or adapt it, just don't use the project name or logo
