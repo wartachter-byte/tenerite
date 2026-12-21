@@ -47,4 +47,15 @@ This section defines conversions of elements in $U_N, I_N$ and $F_N$.
 \end{gathered}
 ```
 **Conversion of $\text{F}_{x}$ to $\text{U}_x$:**
-> [!NOTE] ToDo: Actually make this.
+> [!NOTE]
+> ToDo: Actually make this.
+
+### 1.2.2. **Signed Integers**
+### 1.2.3. **Floats**
+## 2. State
+## 2.1. Stack
+## 2.2. Linear Memory
+## 2.3. Code
+# 3. State Conversion
+## 3.1. Stack
+## 3.2. Linear Memory
