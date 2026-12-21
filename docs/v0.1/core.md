@@ -16,6 +16,7 @@ U_N = \left \{ 0, 1, 2, ... \thinspace , 2 ^ {N} - 1 \right \}
 I_N = \left \{- \left (2 ^ {N - 1} \right ), ... \thinspace , -1, 0, 1, ... \thinspace , 2 ^ {N - 1} - 1 \right \}
 ```
 ### 1.1.3. **Floats**
+> [!NOTE]
 > This is an implementation of IEEE 754 in math.
 ```math
 \begin{gathered}
@@ -33,7 +34,7 @@ I_N = \left \{- \left (2 ^ {N - 1} \right ), ... \thinspace , -1, 0, 1, ... \thi
 This section defines conversions of elements in $U_N, I_N$ and $F_N$.
 ### 1.2.1. **Unsigned Integers**
 **Conversion of $I_x$ to $U_x$:**
-> Note: \
+> [!NOTE]
 > This is a conversion from $I_x$ to $U_x$ according to two's complement.
 ```math
 \text{Stated: } \text{I}_x \in \text{I}_N \\
@@ -44,21 +45,26 @@ This section defines conversions of elements in $U_N, I_N$ and $F_N$.
 \end{cases}
 ```
 **Conversion of $\text{F}_{x}$ to $\text{U}_x$:**
-> Note: \
-> These are conversions according to IEEE 754.
+> [!NOTE]
+> Due to math not being built to round, this part uses $a \thinspace mod \thinspace b$ as an operator to get the remainder of division $a \div b$.
 ```math
 \begin{gathered}
-\text{Stated}: F_x \in F_{16} \lor F_{32} \lor F_{64} \\
-\text{sat}_n(x) =
+\text{up: } \text{U}_x =
 \begin{cases}
-\text{x} & \text{if } 0 \le x \le 2 ^ N \\
-0 & \text{if } x \lt 0 \thinspace \lor x = \text{NaN} \\
-2 ^ N & \text{if } x \gt 2 ^ N
+\lfloor \text{F}_x \rfloor & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \lt 0.5 \\
+\lceil \text{F}_x \rceil & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \ge 0.5 \\
 \end{cases} \\
-\text{truncation: } \text{U}_x =
+\text{down: } \text{U}_x =
 \begin{cases}
-\lfloor \text{F}_x \rfloor & \text{if } x \ge 0 \\
-\lceil \text{F}_x \rceil & \text{if } x \lt 0
+\lfloor \text{F}_x \rfloor & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \le 0.5 \\
+\lceil \text{F}_x \rceil & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \gt 0.5 \\
 \end{cases} \\
+\text{trunc: } \text{U}_x =
+\begin{cases}
+\lfloor \text{F}_x \rfloor & \text{if } \text{F}_x \ge 0 \\
+\lceil \text{F}_x \rceil & \text{if } \text{F}_x \lt 0
+\end{cases} \\
+\text{right: } \text{U}_x = \lceil \text{F}_x \rceil \\
+\text{left: } \text{U}_x = \lfloor \text{F}_x \rfloor
 \end{gathered}
 ```
