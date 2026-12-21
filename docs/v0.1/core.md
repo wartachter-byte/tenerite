@@ -37,34 +37,14 @@ This section defines conversions of elements in $U_N, I_N$ and $F_N$.
 > [!NOTE]
 > This is a conversion from $I_x$ to $U_x$ according to two's complement.
 ```math
+\begin{gathered}
 \text{Stated: } \text{I}_x \in \text{I}_N \\
 \text{U}_x =
 \begin{cases}
 \text{I}_x & \text{if } \text{I}_x \ge 0 \\
 2 ^ {N - 1} + \text{I}_x & \text{if } \text{I}_x \lt 0
 \end{cases}
-```
-**Conversion of $\text{F}_{x}$ to $\text{U}_x$:**
-> [!NOTE]
-> Due to math not being built to round, this part uses $a \thinspace mod \thinspace b$ as an operator to get the remainder of division $a \div b$.
-```math
-\begin{gathered}
-\text{up: } \text{U}_x =
-\begin{cases}
-\lfloor \text{F}_x \rfloor & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \lt 0.5 \\
-\lceil \text{F}_x \rceil & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \ge 0.5 \\
-\end{cases} \\
-\text{down: } \text{U}_x =
-\begin{cases}
-\lfloor \text{F}_x \rfloor & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \le 0.5 \\
-\lceil \text{F}_x \rceil & \text{if } (\text{F}_x \thinspace mod \thinspace 1) \gt 0.5 \\
-\end{cases} \\
-\text{trunc: } \text{U}_x =
-\begin{cases}
-\lfloor \text{F}_x \rfloor & \text{if } \text{F}_x \ge 0 \\
-\lceil \text{F}_x \rceil & \text{if } \text{F}_x \lt 0
-\end{cases} \\
-\text{right: } \text{U}_x = \lceil \text{F}_x \rceil \\
-\text{left: } \text{U}_x = \lfloor \text{F}_x \rfloor
 \end{gathered}
 ```
+**Conversion of $\text{F}_{x}$ to $\text{U}_x$:**
+> [!NOTE] ToDo: Actually make this.
