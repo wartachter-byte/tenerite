@@ -10,5 +10,5 @@ Evertyhing is relative to repo root (/)
 - /docs/core.md -> defines the foundation of the core systems (Format, State, etc.)
 - /docs/opcodes.md -> all opcodes
 
-# What can NOT be found here
-Secrets
+# License
+CC BY 4.0 (check LICENSE/README.md for URL and conditons)
