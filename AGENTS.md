@@ -11,4 +11,4 @@ Evertyhing is relative to repo root (/)
 - /docs/opcodes.md -> all opcodes
 
 # License
-CC BY 4.0 (check LICENSE/README.md for URL and conditons)
+CC BY 4.0 (check LICENSE or README.md for URL and conditons)
