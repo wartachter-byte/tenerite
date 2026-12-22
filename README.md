@@ -1,14 +1,14 @@
 <!-- https://www.google.com/search?q=duck&udm=2 -->
 ## Tenerite
 Tenerite is an alternative to HTML, CSS and JS on basis of a stack-based
-WASM-inspired system, but without the usual limits of WASM.
-This enables it to be much faster and smaller, but also 
-(due to simpler setup) much safer ans stabler too compared to HTML, CSS and JS.
+WASM-inspired system, however, it only uses that language. This enables
+it to be much more integrated and faster + due to much simpler I/O
+integration, formats and strict limits it is also much safer.
 
 ## Repo map
 Under /docs/\<version\> all documents for that version can be found.
-- core.md -> entry point
-- opcodes.md -> opcodes
+- complete.md -> complete spec.
+- \<major\>\<name\>.md -> specific major.
 
 ## First-Party License
 Copyright © 2026 wartachter-byte
