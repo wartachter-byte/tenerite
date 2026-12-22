@@ -28,6 +28,10 @@ the aliases $\text{F}_{16}$, $\text{F}_{32}$ and $\text{F}_{64}$.
 ### 1.1.3. **Floats**
 > [!NOTE]
 > This is an implementation of IEEE 754 in math.
+
+> [!IMPORTANT] +/- 0
+> $+0$ and $-0$ in $\text{Spec}$ are 2 distinct symbols, so $-0 \neq +0$.
+
 ```math
 \begin{gathered}
     \text{Norm}_{N, P} = \left \{ S \times \left (\dfrac{M} {2 ^ N} + 1 \right) 
@@ -37,7 +41,7 @@ the aliases $\text{F}_{16}$, $\text{F}_{32}$ and $\text{F}_{64}$.
     \text{Sub}_{N, P} = \left \{S \times \dfrac{M} {2 ^ N} 
         \times 2 ^ {- \left (2 ^ {P - 1} - 2 \right )} \; \middle | \; 
         S \in \left \{-1, 1 \right \}, M \in \text{U}_N \right \} \\[0.8em]
-    \text{Spec} = \left \{-\infty, +\infty, \text{NaN} \right \} \\
+    \text{Spec} = \left \{-\infty, +\infty, \text{NaN}, -0, +0 \right \} \\
     \text{F}_{N,P} = \text{Norm}_{N, P} \space \cup \space \text{Sub}_{N, P} 
     \space \cup \space \text{Spec} \\ \\
     \text{F}_{32} = \text{F}_{23, 8} \\
@@ -136,40 +140,60 @@ This section defines different rounding-to-integer methods for floats.
 ```
 
 ### 1.3.2. Rounding to $\text{F}_{64}$
+This section defines rounding-to-$\text{F}_{64}$
+> [!IMPORTANT]
+> $\text{subf}(x)$ is an internal function and does NOT contribute to the global scope.
 
-### 1.3.3. Rounding to $\text{F}_{32}$
-This section defines different rounding-to-$\text{F}_{32}$ modes.
 ```math
 \begin{gathered}
-    \text{up}_\text{F32}(x) =
+    \text{even}_\text{F64}(x) =
+    \begin{cases}
+        x & \text{if } x \in \text{F}_{64} \\
+        +\infty & \text{if } x \ge 2 ^ {1023} \times (2 - 2 ^ {-53}) \\
+        -\infty & \text{if } x \le -2 ^ {1023} \times (2 - 2 ^ {-53}) \\
+        -0 & \text{if } -2 ^ {-1075} \le x \lt 0 \\
+        +0 & \text{if } 0 \lt x \le 2 ^ {-1075} \\
+        \text{subf}(x) & \text{otherwise}
+    \end{cases} \\ \\
+    \text{subf}(x) =
+    \begin{cases}
+    s_1 & \text{if } (x - s_1) \lt (s_2 - x) \\
+    s_2 & \text{if } (x - s_1) \gt (s_2 - x) \\
+    s_1 & \text{if } (x - s_1) = (s_2 - x) \land 
+    \dfrac{s_1} {s_2 - s_1} \in 2 \mathbb{Z} \\[0.8em]
+    s_2 & \text{if } (x - s_1) = (s_2 - x) \land \dfrac{s_2} {s_2 - s_1} \in 2 \mathbb{Z}
+    \end{cases} \\
+    \text{where } s_1, s_2 \in \text{F}_{64}, \space s_1 \lt x \lt s_2,
+    \space \{z \mid s_1 \lt z \lt s_2\} \cap \text{F}_{64} = \empty
+\end{gathered}
+```
+
+### 1.3.3. Rounding to $\text{F}_{32}$
+This section defines rounding-to-$\text{F}_{32}$
+> [!IMPORTANT]
+> $\text{subf}(x)$ is an internal function and does NOT contribute to the global scope.
+
+```math
+\begin{gathered}
+    \text{even}_\text{F32}(x) =
     \begin{cases}
         x & \text{if } x \in \text{F}_{32} \\
         +\infty & \text{if } x \ge 2 ^ {127} \times (2 - 2 ^ {-24}) \\
-        x \lt -2 ^ {-150} & \text{if } x \lt -2 ^ {-150} \\
+        -\infty & \text{if } x \le -2 ^ {127} \times (2 - 2 ^ {-24}) \\
+        -0 & \text{if } -2 ^ {-150} \le x \lt 0 \\
+        +0 & \text{if } 0 \lt x \le 2 ^ {-150} \\
         \text{subf}(x) & \text{otherwise}
-    \end{cases} \\
-    \text{down}_\text{F32}(x) =
+    \end{cases} \\ \\
+    \text{subf}(x) =
     \begin{cases}
-        x & \text{if } x \in \text{F}_{32} \\
-        2 ^ {127} \times (2 - 2 ^ {-24}) & 
-        \text{if } x \gt 2 ^ {127} \times (2 - 2 ^ {-24}) \\
-        -\infty & \text{if } x \le -2 ^ {-150} \\
-        \text{subf}(x) & \text{otherwise}
+    s_1 & \text{if } (x - s_1) \lt (s_2 - x) \\
+    s_2 & \text{if } (x - s_1) \gt (s_2 - x) \\
+    s_1 & \text{if } (x - s_1) = (s_2 - x) \land 
+    \dfrac{s_1} {s_2 - s_1} \in 2 \mathbb{Z} \\[0.8em]
+    s_2 & \text{if } (x - s_1) = (s_2 - x) \land \dfrac{s_2} {s_2 - s_1} \in 2 \mathbb{Z}
     \end{cases} \\
-    \text{zero}_\text{F32}(x) =
-    \begin{cases}
-        x & \text{if } x \in \text{F}_{32} \\
-        +\infty & \text{if } x \gt 2 ^ {127} \times (2 - 2 ^ {-24}) \\
-        -\infty & \text{if } x \lt -2 ^ {-150} \\
-        \text{subf}(x) & \text{otherwise}
-    \end{cases} \\
-    \text{away}_\text{F32}(x) =
-    \begin{cases}
-        x & \text{if } x \in \text{F}_{32} \\
-        +\infty & \text{if } x \ge 2 ^ {127} \times (2 - 2 ^ {-24}) \\
-        -\infty & \text{if } x \le -2 ^ {-150} \\
-        \text{subf}(x) & \text{otherwise}
-    \end{cases}
+    \text{where } s_1, s_2 \in \text{F}_{32}, \space s_1 \lt x \lt s_2,
+    \space \{z \mid s_1 \lt z \lt s_2\} \cap \text{F}_{32} = \empty
 \end{gathered}
 ```
 
