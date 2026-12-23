@@ -9,8 +9,8 @@ these formats as their source form is quite hard to read.
 # 1. Types
 
 ## 1.1. Sets
-This section defines all sets of $\text{U}_N$, $\text{I}_N$ and $\text{F}_{N,P}$ alongside
-the aliases $\text{F}_{16}$, $\text{F}_{32}$ and $\text{F}_{64}$.
+This section defines all sets of $`\text{U}_N`$, $`\text{I}_N`$ and $`\text{F}_{N,P}`$ alongside
+the aliases $`\text{F}_{16}`$, $`\text{F}_{32}`$ and $`\text{F}_{64}`$.
 
 ### 1.1.1. **Unsigned Integers**
 ```math
@@ -29,8 +29,8 @@ the aliases $\text{F}_{16}$, $\text{F}_{32}$ and $\text{F}_{64}$.
 > [!NOTE]
 > This is an implementation of IEEE 754 in math.
 
-> [!IMPORTANT] +/- 0
-> $+0$ and $-0$ in $\text{Spec}$ are 2 distinct symbols, so $-0 \neq +0$.
+> [!IMPORTANT] 
+> $`+0`$ and $`-0`$ in $`\text{Spec}`$ are 2 distinct symbols, so $`-0 \neq +0`$.
 
 ```math
 \begin{gathered}
@@ -50,15 +50,17 @@ the aliases $\text{F}_{16}$, $\text{F}_{32}$ and $\text{F}_{64}$.
 ```
 
 ## 1.2. Conversions
-This section defines conversions of elements in $\text{U}_N, \text{I}_N$ and $\text{F}_N$.
-> [!IMPORTANT] For 1.2.1. Unsigned Integers & 1.2.2. Signed Integers
-> "$\rarr$" is part of the function name.
+This section defines conversions of elements in $`\text{U}_N, \text{I}_N`$ and $`\text{F}_N`$.
+> [!IMPORTANT] 
+> **For 1.2.1. Unsigned Integers & 1.2.2. Signed Integers:** \
+> "$`\rarr`$" is part of the function name.
 
-> [!NOTE] For 1.2.1. Unsigned Integers & 1.2.2. Signed Integers
+> [!NOTE] 
+> **For 1.2.1. Unsigned Integers & 1.2.2. Signed Integers:** \
 > Conversion according to two's complement (so it can simply be re-interpreted)
 
 ### 1.2.1. Unsigned Integers
-in $\text{F}_N \rarr \text{U}_{M, r}$ r is a [roundingMethod](#131-rounding-to-integer)
+in $`\text{F}_N \rarr \text{U}_{M, r}`$ r is a [roundingMethod](#131-rounding-to-integer)
 under 1.3.1. Rounding to integer
 ```math
 \begin{gathered}\\
@@ -78,7 +80,7 @@ under 1.3.1. Rounding to integer
 ```
 
 ### 1.2.2. Signed Integers
-in $\text{F}_N \rarr \text{I}_{M, r}$ r is a [roundingMethod](#131-rounding-to-integer) 
+in $`\text{F}_N \rarr \text{I}_{M, r}`$ r is a [roundingMethod](#131-rounding-to-integer) 
 under 1.3.1. Rounding to integer
 ```math
 \begin{gathered}
@@ -140,9 +142,8 @@ This section defines different rounding-to-integer methods for floats.
 ```
 
 ### 1.3.2. Rounding to $\text{F}_{64}$
-This section defines rounding-to-$\text{F}_{64}$
-> [!IMPORTANT]
-> $\text{subf}(x)$ is an internal function and does NOT contribute to the global scope.
+This section defines rounding-to-$`\text{F}_{64}`$
+
 
 ```math
 \begin{gathered}
@@ -153,9 +154,9 @@ This section defines rounding-to-$\text{F}_{64}$
         -\infty & \text{if } x \le -2 ^ {1023} \times (2 - 2 ^ {-53}) \\
         -0 & \text{if } -2 ^ {-1075} \le x \lt 0 \\
         +0 & \text{if } 0 \lt x \le 2 ^ {-1075} \\
-        \text{subf}(x) & \text{otherwise}
+        \text{subF64}(x) & \text{otherwise}
     \end{cases} \\ \\
-    \text{subf}(x) =
+    \text{subF64}(x) =
     \begin{cases}
     s_1 & \text{if } (x - s_1) \lt (s_2 - x) \\
     s_2 & \text{if } (x - s_1) \gt (s_2 - x) \\
@@ -169,9 +170,7 @@ This section defines rounding-to-$\text{F}_{64}$
 ```
 
 ### 1.3.3. Rounding to $\text{F}_{32}$
-This section defines rounding-to-$\text{F}_{32}$
-> [!IMPORTANT]
-> $\text{subf}(x)$ is an internal function and does NOT contribute to the global scope.
+This section defines rounding-to-$`\text{F}_{32}`$
 
 ```math
 \begin{gathered}
@@ -182,9 +181,9 @@ This section defines rounding-to-$\text{F}_{32}$
         -\infty & \text{if } x \le -2 ^ {127} \times (2 - 2 ^ {-24}) \\
         -0 & \text{if } -2 ^ {-150} \le x \lt 0 \\
         +0 & \text{if } 0 \lt x \le 2 ^ {-150} \\
-        \text{subf}(x) & \text{otherwise}
+        \text{subF32}(x) & \text{otherwise}
     \end{cases} \\ \\
-    \text{subf}(x) =
+    \text{subF32}(x) =
     \begin{cases}
     s_1 & \text{if } (x - s_1) \lt (s_2 - x) \\
     s_2 & \text{if } (x - s_1) \gt (s_2 - x) \\
