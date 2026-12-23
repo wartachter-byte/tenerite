@@ -53,23 +53,23 @@ the aliases $`\text{F}_{16}`$, $`\text{F}_{32}`$ and $`\text{F}_{64}`$.
 This section defines conversions of elements in $`\text{U}_N, \text{I}_N`$ and $`\text{F}_N`$.
 > [!IMPORTANT] 
 > **For 1.2.1. Unsigned Integers & 1.2.2. Signed Integers:** \
-> "$`\rarr`$" is part of the function name.
+> "$`\to`$" is part of the function name.
 
 > [!NOTE] 
 > **For 1.2.1. Unsigned Integers & 1.2.2. Signed Integers:** \
 > Conversion according to two's complement (so it can simply be re-interpreted)
 
 ### 1.2.1. Unsigned Integers
-in $`\text{F}_N \rarr \text{U}_{M, r}`$ r is a [roundingMethod](#131-rounding-to-integer)
+in $`\text{F}_N \to \text{U}_{M, r}`$ r is a [roundingMethod](#131-rounding-to-integer)
 under 1.3.1. Rounding to integer
 ```math
 \begin{gathered}\\
-    \text{I}_N \rarr \text{U}_M (x) =
+    \text{I}_N \to \text{U}_M (x) =
     \begin{cases}
         x & x \ge 0 \\
         2 ^ M - x & x \lt 0
     \end{cases} \\ \\
-    \text{F}_N \rarr \text{U}_{M, r}(x) = \text{Usat}_M(r(x)) \\ \\
+    \text{F}_N \to \text{U}_{M, r}(x) = \text{Usat}_M(r(x)) \\ \\
     \text{Usat}_N(x) =
     \begin{cases}
         0 & \text{if } x \le 0 \thinspace \lor \thinspace \text{isNaN}(x) \\
@@ -80,16 +80,16 @@ under 1.3.1. Rounding to integer
 ```
 
 ### 1.2.2. Signed Integers
-in $`\text{F}_N \rarr \text{I}_{M, r}`$ r is a [roundingMethod](#131-rounding-to-integer) 
+in $`\text{F}_N \to \text{I}_{M, r}`$ r is a [roundingMethod](#131-rounding-to-integer) 
 under 1.3.1. Rounding to integer
 ```math
 \begin{gathered}
-    \text{U}_N \rarr \text{I}_M(\text{x}) =
+    \text{U}_N \to \text{I}_M(\text{x}) =
     \begin{cases}
         \text{x} & \text{if x} \lt - 2 ^ {M - 1} \\
         \text{x} - 2 ^ M & \text{if x} \ge 2 ^ {M - 1}
     \end{cases} \\ \\
-    \text{F}_N \rarr \text{I}_{M, r}(x) = \text{Isat}_M(r(x)) \\ \\
+    \text{F}_N \to \text{I}_{M, r}(x) = \text{Isat}_M(r(x)) \\ \\
     \text{Isat}_N(x) =
     \begin{cases}
         - 2 ^ {N - 1} & \text{if } x \le - 2 ^ {N - 1} \\
@@ -165,7 +165,7 @@ This section defines rounding-to-$`\text{F}_{64}`$
     s_2 & \text{if } (x - s_1) = (s_2 - x) \land \dfrac{s_2} {s_2 - s_1} \in 2 \mathbb{Z}
     \end{cases} \\
     \text{where } s_1, s_2 \in \text{F}_{64}, \space s_1 \lt x \lt s_2,
-    \space \{z \mid s_1 \lt z \lt s_2\} \cap \text{F}_{64} = \empty
+    \space \{z \mid s_1 \lt z \lt s_2\} \cap \text{F}_{64} = \emptyset
 \end{gathered}
 ```
 
@@ -192,7 +192,7 @@ This section defines rounding-to-$`\text{F}_{32}`$
     s_2 & \text{if } (x - s_1) = (s_2 - x) \land \dfrac{s_2} {s_2 - s_1} \in 2 \mathbb{Z}
     \end{cases} \\
     \text{where } s_1, s_2 \in \text{F}_{32}, \space s_1 \lt x \lt s_2,
-    \space \{z \mid s_1 \lt z \lt s_2\} \cap \text{F}_{32} = \empty
+    \space \{z \mid s_1 \lt z \lt s_2\} \cap \text{F}_{32} = \emptyset
 \end{gathered}
 ```
 
