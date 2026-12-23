@@ -10,7 +10,7 @@ these formats as their source form is quite hard to read.
 
 ## 1.1. Sets
 This section defines all sets of $`\text{U}_N`$, $`\text{I}_N`$ and $`\text{F}_{N,P}`$ alongside
-the aliases $`\text{F}_{16}`$, $`\text{F}_{32}`$ and $`\text{F}_{64}`$.
+the aliases $`\text{F}_{32}`$ and $`\text{F}_{64}`$.
 
 ### 1.1.1. **Unsigned Integers**
 ```math
@@ -36,7 +36,7 @@ the aliases $`\text{F}_{16}`$, $`\text{F}_{32}`$ and $`\text{F}_{64}`$.
 \begin{gathered}
     \text{Norm}_{N, P} = \left \{ S \times \left (\dfrac{M} {2 ^ N} + 1 \right) 
         \times 2 ^ {E - 2 ^ {P - 1} + 1} \; \middle | \; 
-        S \in \left \{-1, 1 \right \}, M \in \text{U}_N, E \in 
+        S \in \left \{-1, 1 \right \}, M \in \text{U}_N \cap \{0\}, E \in 
         \left \{1, ... \thinspace , 2 ^ P - 2 \right \} \right \} \\[1em]
     \text{Sub}_{N, P} = \left \{S \times \dfrac{M} {2 ^ N} 
         \times 2 ^ {- \left (2 ^ {P - 1} - 2 \right )} \; \middle | \; 
@@ -67,13 +67,13 @@ under 1.3.1. Rounding to integer
     \text{I}_N \to \text{U}_M (x) =
     \begin{cases}
         x & x \ge 0 \\
-        2 ^ M - x & x \lt 0
+        2 ^ M + x & x \lt 0
     \end{cases} \\ \\
     \text{F}_N \to \text{U}_{M, r}(x) = \text{Usat}_M(r(x)) \\ \\
     \text{Usat}_N(x) =
     \begin{cases}
-        0 & \text{if } x \le 0 \thinspace \lor \thinspace \text{isNaN}(x) \\
-        2 ^ N - 1 & \text{if } x \gt 2 ^ N - 1 \\
+        0 & \text{if } x \le 0 \lor x \in \{-0, +0, \text{NaN}, -\infty\} \\
+        2 ^ N - 1 & \text{if } x \gt 2 ^ N - 1 \lor x = +\infty \\
         x & \text{otherwise}
     \end{cases}
 \end{gathered}
@@ -86,29 +86,41 @@ under 1.3.1. Rounding to integer
 \begin{gathered}
     \text{U}_N \to \text{I}_M(\text{x}) =
     \begin{cases}
-        \text{x} & \text{if x} \lt - 2 ^ {M - 1} \\
+        \text{x} & \text{if x} \lt 2 ^ {M - 1} \\
         \text{x} - 2 ^ M & \text{if x} \ge 2 ^ {M - 1}
     \end{cases} \\ \\
     \text{F}_N \to \text{I}_{M, r}(x) = \text{Isat}_M(r(x)) \\ \\
     \text{Isat}_N(x) =
     \begin{cases}
-        - 2 ^ {N - 1} & \text{if } x \le - 2 ^ {N - 1} \\
-        2 ^ {N - 1} - 1 & \text{if } x \gt 2 ^ {N - 1} \\
-        0 & \text{if isNaN}(x) \\
+        - 2 ^ {N - 1} & \text{if } x \le - 2 ^ {N - 1} \lor x = -\infty \\
+        2 ^ {N - 1} - 1 & \text{if } x \gt 2 ^ {N - 1} \lor x = +\infty \\
+        0 & \text{if } x \in \{-0, +0, \text{NaN}\} \\
         x & \text{otherwise} 
     \end{cases}
 \end{gathered}
 ```
 
-### 1.2.3. $\text{F}_{64}$
-F32 -> F64 \
-U -> F64 \
-I -> F64
+### 1.2.3. $`\text{F}_{64}`$
+This section defines conversions from $`\text{F}_{32}, \text{U}_N`$ and $`\text{I}_N`$
+to $`\text{F}_{32}`$
+```math
+\begin{gathered}
+    \text{F}_{32} \to \text{F}_{64} (x) = x \\
+    \text{U}_N \to \text{F}_{64} (x) = \text{even}_{\text{F64}} (x) \\
+    \text{I}_N \to \text{F}_{64} (x) = \text{even}_{\text{F64}} (x)
+\end{gathered}
+```
 
-### 1.2.4. $\text{F}_{32}$
-F64 -> F32 \
-U -> F32 \
-I -> F32
+### 1.2.4. $`\text{F}_{32}`$
+This section defines conversion from $`\text{F}_{64}, \text{U}_N`$ and $`\text{I}_N`$
+to $`\text{F}_{64}`$
+```math
+\begin{gathered}
+    \text{F}_{64} \to \text{F}_{32} (x) = \text{even}_{\text{F32}} (x) \\
+    \text{U}_N \to \text{F}_{32} (x) = \text{even}_{\text{F32}} (x) \\
+    \text{I}_N \to \text{F}_{32} (x) = \text{even}_{\text{F32}} (x)
+\end{gathered}
+```
 
 ## 1.3. Rounding
 This section defines different rounding functions for floats.
@@ -141,7 +153,7 @@ This section defines different rounding-to-integer methods for floats.
 \end{gathered}
 ```
 
-### 1.3.2. Rounding to $\text{F}_{64}$
+### 1.3.2. Rounding to $`\text{F}_{64}`$
 This section defines rounding-to-$`\text{F}_{64}`$
 
 
@@ -169,7 +181,7 @@ This section defines rounding-to-$`\text{F}_{64}`$
 \end{gathered}
 ```
 
-### 1.3.3. Rounding to $\text{F}_{32}$
+### 1.3.3. Rounding to $`\text{F}_{32}`$
 This section defines rounding-to-$`\text{F}_{32}`$
 
 ```math
